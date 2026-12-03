@@ -17,7 +17,7 @@ def load_model():
 model = load_model()
 
 st.sidebar.header("Detection Settings")
-# 1. the confidence threshold for detection
+
 conf_threshold = st.sidebar.slider("Confidence Threshold", 0.10, 0.95, 0.25, 0.05)
 
 uploaded_file = st.file_uploader("Upload an image (JPG, JPEG, PNG)", type=["jpg", "jpeg", "png"])
@@ -27,7 +27,7 @@ if uploaded_file is not None:
     img_array = np.array(image)
 
     with st.spinner("Detecting vehicles..."):
-        # 2. Added imgsz=1280 to match your new yolo26s training resolution
+        
         results = model.predict(source=img_array, conf=conf_threshold, imgsz=1280, verbose=False)
 
         for res in results:
@@ -36,7 +36,7 @@ if uploaded_file is not None:
             vehicle_counts = dict(Counter(detected_names))
             total_vehicles = sum(vehicle_counts.values())
 
-            # 3. Direct res.plot() keeps true RGB colors (no red/blue swap)
+            
             annotated_rgb = res.plot()
             break
 
